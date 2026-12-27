@@ -5,7 +5,7 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.148'
 }
 
-version = project.findProperty('mod_version_26') ?: mod_version
+version = mod_version
 group = mod_group_id
 
 repositories {
@@ -95,14 +95,14 @@ processResources {
             neo_version                  : neo_version_26,
             neo_version_range            : neo_version_range_26,
             neoforge_version             : neo_version_26,
-            loader_version_range         : loader_version_range,
+            loader_version_range         : neoforge_loader_version_range,
             neoforge_loader_version_range: neoforge_loader_version_range,
             mod_id                       : mod_id,
             mod_name                     : mod_name,
             mod_license                  : mod_license,
             license                      : mod_license,
-            mod_version                  : project.findProperty('mod_version_26') ?: mod_version,
-            version                      : project.findProperty('mod_version_26') ?: mod_version,
+            mod_version                  : mod_version,
+            version                      : mod_version,
             mod_authors                  : mod_authors,
             mod_author                   : mod_authors,
             mod_description              : mod_description,

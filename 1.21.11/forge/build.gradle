@@ -1,6 +1,8 @@
 plugins {
-    id 'net.minecraftforge.gradle' version '[6.0.24, 6.2)'
-    id 'org.spongepowered.mixin' version '0.7.38'
+    id 'java'
+    id 'idea'
+    id 'eclipse'
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
     id 'maven-publish'
 }
 
@@ -24,20 +26,15 @@ sourceSets.configureEach {
 minecraft {
     mappings channel: 'official', version: "${minecraft_version_1_21_11}"
 
-    copyIdeResources = true
-    reobf = false
-
     runs {
-        client {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-            mods {
-                "${mod_id}" {
-                    source sourceSets.main
-                }
-            }
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            systemProperty 'forge.logging.console.level', 'debug'
+            args '--mixin.config', 'better_lib.mixins.json'
         }
+
+        register('client')
     }
 }
 
@@ -48,11 +45,6 @@ sourceSets.main.java {
 
 sourceSets.main.resources {
     srcDir file('../common/src/main/resources')
-}
-
-mixin {
-    add sourceSets.main, "better_lib.refmap.json"
-    config "better_lib.mixins.json"
 }
 
 tasks.named('jar', Jar).configure {
@@ -71,6 +63,9 @@ tasks.named('jar', Jar).configure {
 }
 
 repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
     mavenCentral()
     maven { url = "https://maven.minecraftforge.net/" }
     maven {
@@ -82,8 +77,7 @@ repositories {
 }
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version_1_21_11}-${forge_version_1_21_11}"
-
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version_1_21_11}-${forge_version_1_21_11}")
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }

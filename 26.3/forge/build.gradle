@@ -21,7 +21,7 @@ base {
     archivesName = "${mod_id}-forge-26.3"
 }
 
-version = project.findProperty('mod_version_26') ?: project.findProperty('mod_version') ?: '2.1.3'
+version = project.findProperty('mod_version') ?: '3.0.0'
 group = project.findProperty('mod_group_id') ?: 'com.reggarf.mods'
 
 // Mojang ships Java 25 to end users in 26.1+, so your mod should target Java 25.
@@ -84,7 +84,7 @@ repositories {
     }
 }
 
-def forgeDep = project.findProperty('forge_full_version_26_3') ?: "${project.findProperty('minecraft_version_26_3_forge') ?: '26.3'}-${project.findProperty('forge_version_26_3') ?: '66.1.0'}"
+def forgeDep = "${project.findProperty('minecraft_version_26_3') ?: '26.3'}-${project.findProperty('forge_version_26_3') ?: '66.1.0'}"
 
 dependencies {
     implementation minecraft.dependency("net.minecraftforge:forge:${forgeDep}")
@@ -109,7 +109,7 @@ processResources {
             forge_loader_version_range: project.findProperty('forge_loader_version_range_26_3') ?: "[66,)",
             mod_id                    : mod_id,
             mod_name                  : mod_name,
-            version                   : project.findProperty('mod_version_26') ?: mod_version,
+            version                   : mod_version,
             mod_authors               : mod_authors,
             mod_author                : mod_authors,
             description               : mod_description,

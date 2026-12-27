@@ -7,7 +7,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        > [!WARNING]  
+        > [!WARNING]
         > This form is **only for bug reports**!
         > Please don't use this for feature requests or questions.
         > Issues that do not follow this template or lack logs may be closed without investigation.
@@ -24,8 +24,11 @@ body:
       label: Minecraft version
       description: Select the Minecraft version you are running.
       options:
+        - "26.4"
+        - "26.3"
+        - "26.1"
+        - "1.21.11"
         - "1.21.1"
-        - "1.21"
         - "1.20.1"
         - Other (specify in description)
     validations:
@@ -36,10 +39,9 @@ body:
       label: Mod loader
       description: Select which mod loader you are using.
       options:
-        - NeoForge
         - Fabric
+        - NeoForge
         - Forge
-        - Other (specify in description)
     validations:
       required: true
   - type: input
@@ -47,7 +49,7 @@ body:
     attributes:
       label: Mod loader version
       description: Exact version of Fabric, NeoForge, or Forge.
-      placeholder: e.g. NeoForge 21.1.80 / Fabric Loader 0.16.9 / Forge 52.0.28
+      placeholder: e.g. Fabric Loader 0.20.1 / NeoForge 26.4.0.34-beta / Forge 67.0.8
     validations:
       required: true
   - type: input
@@ -55,7 +57,7 @@ body:
     attributes:
       label: Better Lib version
       description: The version of Better Lib installed.
-      placeholder: e.g. 1.0.111
+      placeholder: e.g. 3.0.0
     validations:
       required: true
   - type: textarea
